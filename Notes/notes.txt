@@ -1,0 +1,8 @@
+PHP
+
+To start a php dev server -> `php artisan serve`
+To make a controller -> `php artisan make:controller 'name_of_the_controller'`
+To make a route folder -> routes/web.php
+To create a template -> resources/views
+Controller are created in -> app/Http/Controllers
+
