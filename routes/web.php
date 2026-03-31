@@ -34,9 +34,7 @@ Route::get("/add/{num1}/{num2}", function ($num1, $num2) {
 });
 
 
-Route::get('/students', function () {
-    return redirect()->action([StudentController::class, 'students']);
-});
+Route::get('/students', [StudentController::class, 'students']);
 
 Route::get("/student/{id?}", [StudentController::class, "student"]);
 
