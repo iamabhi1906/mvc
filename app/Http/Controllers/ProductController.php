@@ -11,7 +11,7 @@ class ProductController extends Controller
      */
     public function index()
     {
-        return "This is the index method of product controller";
+        return "This is the index method of all product controller";
     }
 
     /**

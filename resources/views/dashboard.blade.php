@@ -1,18 +1,17 @@
-<!DOCTYPE html>
-<html lang="en">
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Dashboard') }}
+        </h2>
+    </x-slot>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
-    @vite('resources/css/app.css')
-</head>
-
-<body class="h-dvh flex items-center justify-center flex-col gap-2 bg-gray-800 text-white">
-    {{ $appName }}
-    <p class="items-center flex justify-center text-2xl">Welcome to the dashboard</p>
-    <p>{{ session('email') }}</p>
-    <p>{{ session('message') }}</p>
-</body>
-
-</html>
+    <div class="py-12">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+                <div class="p-6 text-gray-900">
+                    {{ __("You're logged in!") }}
+                </div>
+            </div>
+        </div>
+    </div>
+</x-app-layout>

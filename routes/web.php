@@ -2,7 +2,7 @@
 
 use App\Http\Controllers\Api\BookController;
 use App\Http\Controllers\Api\UserController;
-use App\Http\Controllers\AuthController;
+use App\Http\Controllers\FormController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
@@ -10,7 +10,6 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\StudentController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
-use Termwind\Components\Raw;
 
 Route::get('/', function () {
     return view('welcome');
@@ -33,8 +32,14 @@ Route::get("/add/{num1}/{num2}", function ($num1, $num2) {
     return "The sum of {$num1} and {$num2} is: " . $sum;
 });
 
+Route::get("/user", function () {
+    $id = request()->query("id");
+});
 
-Route::get('/students', [StudentController::class, 'students']);
+
+Route::get('/students', function () {
+    return redirect()->action(StudentController::class, 'students');
+});
 
 Route::get("/student/{id?}", [StudentController::class, "student"]);
 
@@ -44,12 +49,14 @@ Route::get("/new-dashboard", function () {
     return view('dashboard');
 })->name('dashboard');
 
+
+
+
 Route::get('/error', function () {
     return view('error');
 });
 
 Route::prefix('admin')->group(function () {
-
     Route::prefix('users')->group(function () {
 
         Route::get('/create', function () {
@@ -91,7 +98,7 @@ Route::prefix("api")->group(function () {
         return response()->json([
             'name' => $name
         ]);
-    });
+    })->middleware('hello');
 });
 
 
@@ -102,4 +109,68 @@ Route::prefix('api')->group(function () {
     Route::apiResource('users', UserController::class);
     Route::apiResource('books', BookController::class);
     Route::get('login', LoginController::class);
+});
+
+
+// <?php
+
+// use App\Http\Controllers\ProfileController;
+// use Illuminate\Support\Facades\Route;
+
+// Route::get('/', function () {
+//     return view('welcome');
+// });
+
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+// Route::middleware('auth')->group(function () {
+//     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+//     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+//     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+// });
+
+// require __DIR__.'/auth.php';
+
+
+
+
+Route::get('/url-generator', function () {
+    return [
+        'current_url' => url()->current(),
+        'fullURL' => url()->previous(),
+        'previous' => url()->previous(),
+        'url' => url('/home', ['id' => 3]),
+        'secure' => url()->secure('/home', ['id' => 3]),
+        'route' => route('dashboard'),
+        'route-with-parameter' => route('dashboard', ['id' => 3]),
+        'Does the route has age' => request()->has('age'),
+        'have default value' => request()->input('age', 25),
+        'Filled' => request()->filled('name'),
+        'Is method get' => request()->isMethod('get'),
+        'Request url' => request()->url(),
+        'Full url' => request()->fullUrl(),
+        'Request only' => request()->only(['name', 'age']),
+        'Using query' => request()->query('name'),
+        'Header' => request()->header('User-Agent'),
+    ];
+});
+
+
+
+Route::get('/get-form', [FormController::class, 'showForm']);
+Route::post('/submit-form', [FormController::class, 'submitForm']);
+Route::get('/upload-file', [FormController::class, 'getUploadForm']);
+Route::post('/upload-file', [FormController::class, 'uploadFile']);
+
+
+
+Route::get('/set-session', function (Request $request) {
+    $request->session()->now('info', 'This is a session message.');
+    return redirect('/now');
+});
+
+Route::get('/now', function (Request $request) {
+    return view('now');
 });

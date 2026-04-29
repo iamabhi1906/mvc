@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\Hello;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -14,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'check.user' => App\Http\Middleware\CheckUser::class,
             'check.course' => App\Http\Middleware\CheckCourse::class,
+            'hello' => Hello::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
